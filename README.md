@@ -16,18 +16,51 @@ Custom [Cortex Code](https://docs.snowflake.com/en/user-guide/cortex-code/cortex
 
 ## Installation
 
-### Install a single skill
+### Option A: Cortex Code CLI (Terminal)
+
+From your terminal, use the `cortex` CLI to add skills directly from GitHub:
 
 ```bash
-cortex skill add /path/to/power-bi-cortex-code/powerbi-best-practices-analyzer
-cortex skill add /path/to/power-bi-cortex-code/powerbi-reverse-engineer
+cortex skill add https://github.com/sfc-gh-jcrittenden/power-bi-cortex-code/powerbi-best-practices-analyzer
+cortex skill add https://github.com/sfc-gh-jcrittenden/power-bi-cortex-code/powerbi-reverse-engineer
 ```
 
-### Verify installation
+Or clone the repo first and install from a local path:
+
+```bash
+git clone https://github.com/sfc-gh-jcrittenden/power-bi-cortex-code.git
+cortex skill add ./power-bi-cortex-code/powerbi-best-practices-analyzer
+cortex skill add ./power-bi-cortex-code/powerbi-reverse-engineer
+```
+
+Verify installation:
 
 ```bash
 cortex skill list
 ```
+
+### Option B: Cortex Code Desktop (Manual Install)
+
+If the CLI skill installer encounters SSH/authentication issues, you can install manually:
+
+1. **Clone the repository** via HTTPS:
+
+   ```bash
+   git clone https://github.com/sfc-gh-jcrittenden/power-bi-cortex-code.git /tmp/power-bi-cortex-code
+   ```
+
+2. **Copy the skill folders** into your Cortex Code skills directory:
+
+   ```bash
+   cp -r /tmp/power-bi-cortex-code/powerbi-best-practices-analyzer ~/.snowflake/cortex/skills/
+   cp -r /tmp/power-bi-cortex-code/powerbi-reverse-engineer ~/.snowflake/cortex/skills/
+   ```
+
+3. **Restart Cortex Code** (or start a new session) to pick up the new skills.
+
+4. **Verify** by checking that both skills appear in the session. You can invoke them with:
+   - `/powerbi-best-practices-analyzer`
+   - `/powerbi-reverse-engineer`
 
 ## Usage
 
